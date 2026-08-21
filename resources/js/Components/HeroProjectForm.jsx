@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { useForm } from '@inertiajs/react';
 import { InputMask } from '@react-input/mask';
+import { ContactProjectFields } from './ContactProjectFields';
 
 const inputClassName = `
-    h-11 w-full rounded-full border border-white/25 bg-white/95 px-5
+    h-10 w-full rounded-full border border-white/25 bg-white/95 px-5
     text-sm text-neutral-900 placeholder:text-neutral-500
     outline-none ring-0 transition-colors duration-200
     focus:border-primary focus:ring-0
@@ -30,8 +31,12 @@ export const HeroProjectForm = ({
     const { data, setData, post, processing, errors, clearErrors, reset, recentlySuccessful } = useForm({
         nome: '',
         telefone: '',
+        telefone_confirmation: '',
         email: '',
         cep: '',
+        projeto: [],
+        projeto_outro: '',
+        expectativa_investimento: '',
         newsletter: false,
         politica: false,
 
@@ -76,7 +81,7 @@ export const HeroProjectForm = ({
 
         post(route(submitRoute), {
             preserveScroll: true,
-            onSuccess: () => reset('nome', 'telefone', 'email', 'cep', 'newsletter', 'politica'),
+            onSuccess: () => reset('nome', 'telefone', 'telefone_confirmation', 'email', 'cep', 'projeto', 'projeto_outro', 'expectativa_investimento', 'newsletter', 'politica'),
         });
     };
 
@@ -99,7 +104,7 @@ export const HeroProjectForm = ({
                 </p>
             </div>
 
-            <div className="flex flex-col gap-3.5">
+            <div className="flex flex-col gap-2.5 2xl:gap-3.5">
                 <div>
                     <label htmlFor={`${fieldPrefix}-nome`} className="sr-only">
                         Nome
@@ -141,6 +146,16 @@ export const HeroProjectForm = ({
 
                     <ErrorMessage errors={errors} field="telefone" />
                 </div>
+
+                <ContactProjectFields
+                    data={data}
+                    setData={setData}
+                    clearErrors={clearErrors}
+                    errors={errors}
+                    inputClassName={inputClassName}
+                    fieldPrefix={fieldPrefix}
+                    ErrorMessage={ErrorMessage}
+                />
 
                 <div>
                     <label htmlFor={`${fieldPrefix}-email`} className="sr-only">
@@ -193,7 +208,7 @@ export const HeroProjectForm = ({
             <input type="hidden" name="entrada" value={data.entrada} />
             <input type="hidden" name="posicao_formulario" value={data.posicao_formulario} />
 
-            <div className="mt-5 flex flex-col gap-3.5">
+            <div className="mt-5 flex flex-col gap-2.5 2xl:gap-3.5">
                 <div>
                     <label className="flex cursor-pointer items-start gap-3 text-xs leading-snug text-white/85">
                         <span className="relative mt-0.5 flex shrink-0">
@@ -264,7 +279,7 @@ export const HeroProjectForm = ({
             <button
                 type="submit"
                 disabled={processing}
-                className="relative mt-6 flex h-11 w-full items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold uppercase text-black transition-colors duration-300 hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                className="relative mt-6 flex h-10 w-full items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold uppercase text-black transition-colors duration-300 hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
             >
                 {processing ? (
                     <>

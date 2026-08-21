@@ -17,6 +17,8 @@ class Contato extends Model
         'endereco',
         'bairro',
         'cidade',
+        'projeto',
+        'expectativa_investimento',
         'cod_marca',
         'token',
         'entrada',

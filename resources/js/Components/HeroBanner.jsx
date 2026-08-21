@@ -40,7 +40,7 @@ export const HeroBanner = () => {
                         heroImgRef.current,
                         { yPercent: 0 },
                         {
-                            yPercent: -8,
+                            yPercent: 0,
                             ease: 'none',
                             scrollTrigger: {
                                 trigger: sectionRef.current,
@@ -110,7 +110,7 @@ export const HeroBanner = () => {
                     alt=""
                     width="1920"
                     height="1080"
-                    fetchPriority="high"
+                    fetchpriority="high"
                     decoding="sync"
                     className="absolute inset-0 h-full w-full object-cover object-center opacity-60 sm:opacity-100"
                 />

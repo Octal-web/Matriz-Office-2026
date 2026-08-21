@@ -38,6 +38,8 @@ class ContactService
 
             $data['cidade'] = $contato->cidade;
             $data['email'] = $contato->email;
+            $data['projeto'] = $contato->projeto;
+            $data['expectativa_investimento'] = $contato->expectativa_investimento;
             
             $email = $this->sendEmail($data);
 
@@ -77,6 +79,12 @@ class ContactService
 
     protected function prepareContactData(array $data, array $cepData): array
     {
+        $projetos = $data['projeto'] ?? [];
+
+        if (($key = array_search('Outros itens de escritório', $projetos, true)) !== false && !empty($data['projeto_outro'])) {
+            $projetos[$key] = $data['projeto_outro'];
+        }
+
         return [
             'nome' => $data['nome'],
             'telefone' => $data['telefone'],
@@ -86,6 +94,8 @@ class ContactService
             'endereco' => $cepData['logradouro'] ?? null,
             'bairro' => $cepData['bairro'] ?? null,
             'cidade' => $cepData['localidade'] ?? null,
+            'projeto' => $projetos ? implode(', ', $projetos) : null,
+            'expectativa_investimento' => $data['expectativa_investimento'],
             'token' => md5(uniqid(rand(), true)),
         ];
     }

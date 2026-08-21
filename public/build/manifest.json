@@ -1,6 +1,6 @@
 {
-  "_DefaultLayout-CRy_Iig0.js": {
-    "file": "assets/DefaultLayout-CRy_Iig0.js",
+  "_DefaultLayout-DYLwfgRE.js": {
+    "file": "assets/DefaultLayout-DYLwfgRE.js",
     "name": "DefaultLayout",
     "imports": [
       "resources/js/app.jsx"
@@ -15,67 +15,14 @@
       "assets/logo-footer-DTUgbuoB.png"
     ]
   },
-  "_Home-DYdImkwp.js": {
-    "file": "assets/Home-DYdImkwp.js",
-    "name": "Home",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.jsx",
-      "_DefaultLayout-CRy_Iig0.js"
-    ],
-    "dynamicImports": [
-      "resources/js/Components/GridGallery.jsx",
-      "resources/js/Components/Solutions.jsx",
-      "resources/js/Components/Showrooms.jsx",
-      "resources/js/Components/ProjectForm.jsx",
-      "resources/js/Components/DoubtsList.jsx"
-    ]
-  },
-  "_createLucideIcon-Bnpam5ye.js": {
-    "file": "assets/createLucideIcon-Bnpam5ye.js",
-    "name": "createLucideIcon",
-    "imports": [
-      "resources/js/app.jsx"
-    ]
-  },
-  "_swiper-react-DTK6sTKu.js": {
-    "file": "assets/swiper-react-DTK6sTKu.js",
-    "name": "swiper-react",
-    "imports": [
-      "resources/js/app.jsx"
-    ]
-  },
   "node_modules/lenis/dist/lenis.mjs": {
     "file": "assets/lenis-DQy71oTq.js",
     "name": "lenis",
     "src": "node_modules/lenis/dist/lenis.mjs",
     "isDynamicEntry": true
   },
-  "node_modules/yet-another-react-lightbox/dist/index.js": {
-    "file": "assets/index-Dt9RyWhQ.js",
-    "name": "index",
-    "src": "node_modules/yet-another-react-lightbox/dist/index.js",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.jsx"
-    ]
-  },
-  "node_modules/yet-another-react-lightbox/dist/plugins/zoom/index.js": {
-    "file": "assets/index-B4yjmiDY.js",
-    "name": "index",
-    "src": "node_modules/yet-another-react-lightbox/dist/plugins/zoom/index.js",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.jsx",
-      "node_modules/yet-another-react-lightbox/dist/index.js"
-    ]
-  },
-  "node_modules/yet-another-react-lightbox/dist/styles.css": {
-    "file": "assets/styles-Bw3DiFyI.css",
-    "src": "node_modules/yet-another-react-lightbox/dist/styles.css"
-  },
   "resources/js/Components/CookieModal.jsx": {
-    "file": "assets/CookieModal-HyVj3oIB.js",
+    "file": "assets/CookieModal-C2ZQz9wp.js",
     "name": "CookieModal",
     "src": "resources/js/Components/CookieModal.jsx",
     "isDynamicEntry": true,
@@ -83,20 +30,8 @@
       "resources/js/app.jsx"
     ]
   },
-  "resources/js/Components/DoubtsList.jsx": {
-    "file": "assets/DoubtsList-CIy4dMbK.js",
-    "name": "DoubtsList",
-    "src": "resources/js/Components/DoubtsList.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.jsx",
-      "_DefaultLayout-CRy_Iig0.js",
-      "_createLucideIcon-Bnpam5ye.js",
-      "_Home-DYdImkwp.js"
-    ]
-  },
   "resources/js/Components/ExitIntentModal.jsx": {
-    "file": "assets/ExitIntentModal-C4sEu7gP.js",
+    "file": "assets/ExitIntentModal-BVJqGHeY.js",
     "name": "ExitIntentModal",
     "src": "resources/js/Components/ExitIntentModal.jsx",
     "isDynamicEntry": true,
@@ -104,98 +39,51 @@
       "resources/js/app.jsx"
     ]
   },
-  "resources/js/Components/GridGallery.jsx": {
-    "file": "assets/GridGallery-DH9ino4L.js",
-    "name": "GridGallery",
-    "src": "resources/js/Components/GridGallery.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.jsx",
-      "_Home-DYdImkwp.js",
-      "_DefaultLayout-CRy_Iig0.js"
-    ],
-    "dynamicImports": [
-      "node_modules/yet-another-react-lightbox/dist/index.js",
-      "node_modules/yet-another-react-lightbox/dist/plugins/zoom/index.js"
-    ]
-  },
-  "resources/js/Components/ProjectForm.jsx": {
-    "file": "assets/ProjectForm-NAUm7nGS.js",
-    "name": "ProjectForm",
-    "src": "resources/js/Components/ProjectForm.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.jsx",
-      "_Home-DYdImkwp.js",
-      "_DefaultLayout-CRy_Iig0.js"
-    ]
-  },
-  "resources/js/Components/Showrooms.jsx": {
-    "file": "assets/Showrooms-lJaWrig8.js",
-    "name": "Showrooms",
-    "src": "resources/js/Components/Showrooms.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.jsx",
-      "_DefaultLayout-CRy_Iig0.js",
-      "_Home-DYdImkwp.js",
-      "_swiper-react-DTK6sTKu.js",
-      "_createLucideIcon-Bnpam5ye.js"
-    ],
-    "css": [
-      "assets/Showrooms-kT3axgoG.css"
-    ]
-  },
-  "resources/js/Components/Solutions.jsx": {
-    "file": "assets/Solutions-DRHEbihL.js",
-    "name": "Solutions",
-    "src": "resources/js/Components/Solutions.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "resources/js/app.jsx",
-      "_Home-DYdImkwp.js",
-      "_swiper-react-DTK6sTKu.js",
-      "node_modules/yet-another-react-lightbox/dist/index.js",
-      "node_modules/yet-another-react-lightbox/dist/plugins/zoom/index.js",
-      "_DefaultLayout-CRy_Iig0.js"
-    ],
-    "css": [
-      "assets/Solutions-By9dwpI9.css",
-      "assets/styles-Bw3DiFyI.css"
-    ]
-  },
   "resources/js/Pages/CadastroConcluido.jsx": {
-    "file": "assets/CadastroConcluido-Bw40UTvQ.js",
+    "file": "assets/CadastroConcluido-BcWBCn3r.js",
     "name": "CadastroConcluido",
     "src": "resources/js/Pages/CadastroConcluido.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_DefaultLayout-CRy_Iig0.js"
+      "_DefaultLayout-DYLwfgRE.js"
+    ]
+  },
+  "resources/js/Pages/Home.jsx": {
+    "file": "assets/Home-CYzJVkF2.js",
+    "name": "Home",
+    "src": "resources/js/Pages/Home.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_DefaultLayout-DYLwfgRE.js"
+    ],
+    "css": [
+      "assets/Home-BWR6TkZD.css"
     ]
   },
   "resources/js/Pages/PoliticaPrivacidade.jsx": {
-    "file": "assets/PoliticaPrivacidade-BfPD9X7D.js",
+    "file": "assets/PoliticaPrivacidade-B9XaeP2z.js",
     "name": "PoliticaPrivacidade",
     "src": "resources/js/Pages/PoliticaPrivacidade.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_DefaultLayout-CRy_Iig0.js"
+      "_DefaultLayout-DYLwfgRE.js"
     ]
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-nlATxMWJ.js",
+    "file": "assets/app-Cd7LmAjE.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true,
     "dynamicImports": [
       "resources/js/Pages/CadastroConcluido.jsx",
-      "_Home-DYdImkwp.js",
+      "resources/js/Pages/Home.jsx",
       "resources/js/Pages/PoliticaPrivacidade.jsx"
     ],
     "css": [
-      "assets/app-5qNXpXS1.css"
+      "assets/app-BHpYbNNS.css"
     ]
   },
   "resources/js/assets/logo-footer.png": {

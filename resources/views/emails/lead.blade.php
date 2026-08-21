@@ -66,8 +66,12 @@
 																										<p style="margin:0;padding:0px;color:#4a2f25;font-style:normal;font-size:16px;font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:400;line-height:27px;text-decoration:none;text-transform:none;display:block;">E-mail: {{ $email }}</p>
 																										@endif
 																										<p style="margin:0;padding:0px;color:#4a2f25;font-style:normal;font-size:16px;font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:400;line-height:27px;text-decoration:none;text-transform:none;display:block;">Cidade: {{ $cidade }}</p>
+																										@if(!empty($projeto))
+																										<p style="margin:0;padding:0px;color:#4a2f25;font-style:normal;font-size:16px;font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:400;line-height:27px;text-decoration:none;text-transform:none;display:block;">O que procura: {{ $projeto }}</p>
+																										@endif
+																										<p style="margin:0;padding:0px;color:#4a2f25;font-style:normal;font-size:16px;font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:400;line-height:27px;text-decoration:none;text-transform:none;display:block;">Expectativa de investimento: {{ $expectativa_investimento }}</p>
 																										{{-- <p style="margin:0;padding:0px;color:#4a2f25;font-style:normal;font-size:16px;font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:400;line-height:27px;text-decoration:none;text-transform:none;display:block;">Mensagem: {{ $mensagem }}</p> --}}
-																										@if($newsletter == 1)
+																										@if($newsletter)
 																											<p style="margin:0px 0px;padding:0px;color:#4a2f25;font-style:normal;font-size:16px;font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:400;line-height:27px;text-decoration:none;text-transform:none;display:block;">Receber newsletter: Sim</p>
 																										@else
 																											<p style="margin:0px 0px;padding:0px;color:#4a2f25;font-style:normal;font-size:16px;font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:400;line-height:27px;text-decoration:none;text-transform:none;display:block;">Receber newsletter: Não</p>
