@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Contato extends Model
 {
-    protected $table = 'contatos_test';
+    protected $table = 'contatos';
 
     protected $fillable = [
         'nome',
