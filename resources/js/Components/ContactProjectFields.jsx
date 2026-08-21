@@ -3,6 +3,7 @@ import Select from 'react-select';
 import { InputMask } from '@react-input/mask';
 
 const projectOptions = [
+    { value: 'Projetos', label: 'Projetos' },
     { value: 'Mesa e/ou cadeiras', label: 'Mesa e/ou cadeiras' },
     { value: 'Poltronas de auditório', label: 'Poltronas de auditório' },
     { value: 'Outros itens de escritório', label: 'Outros itens de escritório' },
