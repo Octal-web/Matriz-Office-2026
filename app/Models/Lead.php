@@ -20,6 +20,8 @@ class Lead extends Model
         'conversoes',
         'cliente',
         'projeto',
+        'observacao',
+        'expectativa_investimento',
         'token',
         'entrada',
         'dispositivo',
