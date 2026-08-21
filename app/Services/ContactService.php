@@ -126,6 +126,8 @@ class ContactService
             'conversoes' => $conversoes,
             'cliente' => 'matrizoffice',
             'projeto' => 'lpmatrizoffice',
+            'observacao' => 'Projetos desejados: ' . $contato->projeto,
+            'expectativa_investimento' => $contato->expectativa_investimento,
             'token' => $contato->token,
             'entrada' => $horaEntrada
                 ? Carbon::parse($horaEntrada)
