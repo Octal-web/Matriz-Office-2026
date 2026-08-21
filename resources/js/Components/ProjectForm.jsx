@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useForm } from '@inertiajs/react';
 
 import { InputMask } from '@react-input/mask';
+import { ContactProjectFields } from './ContactProjectFields';
 
 export const ProjectForm = ({ submitRoute = 'Contato.enviar', privacyUrl = '/politica-de-privacidade', buttonLabel = 'BAIXAR CATÁLOGO' }) => {
     const [phoneMask, setPhoneMask] = useState("(__) ____-____");
@@ -9,8 +10,12 @@ export const ProjectForm = ({ submitRoute = 'Contato.enviar', privacyUrl = '/pol
     const { data, setData, post, processing, errors, clearErrors, reset } = useForm({
         nome: '',
         telefone: '',
+        telefone_confirmation: '',
         email: '',
         cep: '',
+        projeto: [],
+        projeto_outro: '',
+        expectativa_investimento: '',
         newsletter: false,
         politica: false,
 
@@ -69,7 +74,7 @@ export const ProjectForm = ({ submitRoute = 'Contato.enviar', privacyUrl = '/pol
     };
 
     const inputClassName = `
-        w-full h-11 rounded-full border border-neutral-300 bg-white px-5
+        w-full h-10 rounded-full border border-neutral-300 bg-white px-5
         text-sm text-neutral-900 placeholder:text-neutral-400
         outline-none ring-0 transition-colors duration-200
         focus:border-primary focus:ring-0
@@ -135,6 +140,16 @@ export const ProjectForm = ({ submitRoute = 'Contato.enviar', privacyUrl = '/pol
                                     />
                                     <ErrorMessage field="telefone" />
                                 </div>
+
+                                <ContactProjectFields
+                                    data={data}
+                                    setData={setData}
+                                    clearErrors={clearErrors}
+                                    errors={errors}
+                                    inputClassName={inputClassName}
+                                    fieldPrefix="rodape"
+                                    ErrorMessage={({ field }) => <ErrorMessage field={field} />}
+                                />
 
                                 <div>
                                     <label htmlFor="email" className="sr-only">E-mail</label>

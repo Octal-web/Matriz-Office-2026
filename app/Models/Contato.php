@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Contato extends Model
 {
-    protected $table = 'contatos';
+    protected $table = 'contatos_test';
 
     protected $fillable = [
         'nome',
@@ -17,6 +17,8 @@ class Contato extends Model
         'endereco',
         'bairro',
         'cidade',
+        'projeto',
+        'expectativa_investimento',
         'cod_marca',
         'token',
         'entrada',
