@@ -29,7 +29,7 @@ class PostContactRequest extends FormRequest
             'email'  => 'nullable|email',
             'cep' => 'required|formato_cep',
             'projeto' => 'nullable|array',
-            'projeto.*' => 'string|in:Mesa e/ou cadeiras,Poltronas de auditório,Outros itens de escritório',
+            'projeto.*' => 'string|in:Projetos,Mesa e/ou cadeiras,Poltronas de auditório,Outros itens de escritório',
             'projeto_outro' => [
                 'nullable',
                 Rule::requiredIf(fn () => in_array('Outros itens de escritório', (array) $this->input('projeto', []), true)),
