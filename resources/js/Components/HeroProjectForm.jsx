@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { useForm } from '@inertiajs/react';
-import { InputMask } from '@react-input/mask';
-import { ContactProjectFields } from './ContactProjectFields';
+import React, { useEffect, useState } from "react";
+import { useForm } from "@inertiajs/react";
+import { InputMask } from "@react-input/mask";
+import { ContactProjectFields } from "./ContactProjectFields";
 
 const inputClassName = `
     h-10 w-full rounded-full border border-white/25 bg-white/95 px-5
@@ -21,31 +21,41 @@ const ErrorMessage = ({ errors, field }) => {
 };
 
 export const HeroProjectForm = ({
-    submitRoute = 'Contato.enviar',
-    privacyUrl = '/politica-de-privacidade',
-    buttonLabel = 'Peça seu orçamento',
-    fieldPrefix = 'hero',
+    submitRoute = "Contato.enviar",
+    privacyUrl = "/politica-de-privacidade",
+    buttonLabel = "Peça seu orçamento",
+    fieldPrefix = "hero",
 }) => {
-    const [phoneMask, setPhoneMask] = useState('(__) ____-____');
+    const [phoneMask, setPhoneMask] = useState("(__) ____-____");
 
-    const { data, setData, post, processing, errors, clearErrors, reset, recentlySuccessful } = useForm({
-        nome: '',
-        telefone: '',
-        telefone_confirmation: '',
-        email: '',
-        cep: '',
+    const {
+        data,
+        setData,
+        post,
+        processing,
+        errors,
+        clearErrors,
+        reset,
+        recentlySuccessful,
+    } = useForm({
+        nome: "",
+        telefone: "",
+        telefone_confirmation: "",
+        email: "",
+        cep: "",
         projeto: [],
-        projeto_outro: '',
-        expectativa_investimento: '',
+        projeto_outro: "",
+        expectativa_investimento: "",
         newsletter: false,
         politica: false,
 
-        origem: '',
-        campanha: '',
-        grupo: '',
-        anuncio: '',
-        entrada: '',
-        posicao_formulario: 'Hero',
+        origem: "",
+        campanha: "",
+        grupo: "",
+        anuncio: "",
+        termo: "",
+        entrada: "",
+        posicao_formulario: "Hero",
     });
 
     const hasErrors = Object.values(errors).some(Boolean);
@@ -58,21 +68,32 @@ export const HeroProjectForm = ({
 
         setData((current) => ({
             ...current,
-            origem: params.get('origin') || params.get('utm_source') || '',
-            campanha: params.get('campaign') || params.get('utm_campaign') || '',
-            grupo: params.get('group') || params.get('utm_term') || '',
-            anuncio: params.get('ad') || params.get('utm_content') || '',
-            entrada: now.toISOString().slice(0, 19).replace('T', ' '),
+            origem: params.get("origin") || params.get("utm_source") || "",
+            campanha:
+                params.get("campaign") || params.get("utm_campaign") || "",
+            grupo:
+                params.get("group") ||
+                params.get("utm_group") ||
+                params.get("utm_medium") ||
+                "",
+            anuncio: params.get("ad") || params.get("utm_content") || "",
+            termo: params.get("utm_term") || "",
+            entrada: now.toISOString().slice(0, 19).replace("T", " "),
         }));
     }, []);
 
     useEffect(() => {
-        const numbers = data.telefone.replace(/\D/g, '');
-        setPhoneMask(numbers.length >= 10 ? '(__) _____-____' : '(__) ____-____');
+        const numbers = data.telefone.replace(/\D/g, "");
+        setPhoneMask(
+            numbers.length >= 10 ? "(__) _____-____" : "(__) ____-____",
+        );
     }, [data.telefone]);
 
     const handleChange = ({ target }) => {
-        setData(target.name, target.type === 'checkbox' ? target.checked : target.value);
+        setData(
+            target.name,
+            target.type === "checkbox" ? target.checked : target.value,
+        );
         clearErrors(target.name);
     };
 
@@ -81,7 +102,19 @@ export const HeroProjectForm = ({
 
         post(route(submitRoute), {
             preserveScroll: true,
-            onSuccess: () => reset('nome', 'telefone', 'telefone_confirmation', 'email', 'cep', 'projeto', 'projeto_outro', 'expectativa_investimento', 'newsletter', 'politica'),
+            onSuccess: () =>
+                reset(
+                    "nome",
+                    "telefone",
+                    "telefone_confirmation",
+                    "email",
+                    "cep",
+                    "projeto",
+                    "projeto_outro",
+                    "expectativa_investimento",
+                    "newsletter",
+                    "politica",
+                ),
         });
     };
 
@@ -90,9 +123,9 @@ export const HeroProjectForm = ({
             onSubmit={handleSubmit}
             noValidate
             className={[
-                'relative w-full max-w-[430px] rounded-sm bg-white/15 p-5 shadow-[0_24px_80px_rgba(0,0,0,.28)] backdrop-blur-md transition-[margin] duration-300 sm:p-7 lg:ml-auto',
-                hasErrors ? '-mb-10' : '',
-            ].join(' ')}
+                "relative w-full max-w-[430px] rounded-sm bg-white/15 p-5 shadow-[0_24px_80px_rgba(0,0,0,.28)] backdrop-blur-md transition-[margin] duration-300 sm:p-7 lg:ml-auto",
+                hasErrors ? "-mb-10" : "",
+            ].join(" ")}
         >
             <div className="mb-5">
                 <p className="text-xl font-semibold leading-tight text-white">
@@ -126,7 +159,10 @@ export const HeroProjectForm = ({
                 </div>
 
                 <div>
-                    <label htmlFor={`${fieldPrefix}-telefone`} className="sr-only">
+                    <label
+                        htmlFor={`${fieldPrefix}-telefone`}
+                        className="sr-only"
+                    >
                         Telefone
                     </label>
 
@@ -206,7 +242,12 @@ export const HeroProjectForm = ({
             <input type="hidden" name="grupo" value={data.grupo} />
             <input type="hidden" name="anuncio" value={data.anuncio} />
             <input type="hidden" name="entrada" value={data.entrada} />
-            <input type="hidden" name="posicao_formulario" value={data.posicao_formulario} />
+            <input type="hidden" name="termo" value={data.termo} />
+            <input
+                type="hidden"
+                name="posicao_formulario"
+                value={data.posicao_formulario}
+            />
 
             <div className="mt-5 flex flex-col gap-2.5 2xl:gap-3.5">
                 <div>
@@ -226,10 +267,10 @@ export const HeroProjectForm = ({
                         </span>
 
                         <span>
-                            Sim, quero receber{' '}
+                            Sim, quero receber{" "}
                             <strong className="font-semibold text-white">
                                 conteúdos exclusivos
-                            </strong>{' '}
+                            </strong>{" "}
                             da Matriz Office
                         </span>
                     </label>
@@ -254,7 +295,7 @@ export const HeroProjectForm = ({
                         </span>
 
                         <span>
-                            Li e estou de acordo com a{' '}
+                            Li e estou de acordo com a{" "}
                             <a
                                 href={privacyUrl}
                                 target="_blank"
@@ -272,7 +313,8 @@ export const HeroProjectForm = ({
 
             {recentlySuccessful && (
                 <p className="mt-4 rounded-sm bg-green-800/90 px-4 py-2 text-xs leading-relaxed text-white">
-                    Cadastro enviado com sucesso. Em breve entraremos em contato.
+                    Cadastro enviado com sucesso. Em breve entraremos em
+                    contato.
                 </p>
             )}
 
