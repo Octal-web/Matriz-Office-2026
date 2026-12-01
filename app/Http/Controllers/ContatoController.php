@@ -24,13 +24,14 @@ class ContatoController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function enviar(PostContactRequest $request): RedirectResponse {
+    public function enviar(PostContactRequest $request): RedirectResponse
+    {
         $data = $request->validated();
         $data['email'] = $data['email'] ?? null;
 
         $result = $this->contactService->create($data);
 
-        $token = $result['contato']->token;
+        $token = $result['token'];
 
         $parameters = array_filter([
             'token' => $token,
@@ -38,7 +39,7 @@ class ContatoController extends Controller
             'campaign' => $data['campanha'] ?? null,
             'group' => $data['grupo'] ?? null,
             'ad' => $data['anuncio'] ?? null,
-        ], fn ($value) => $value !== null && $value !== '');
+        ], fn($value) => $value !== null && $value !== '');
 
         return to_route('Contato.concluido', $parameters);
     }
