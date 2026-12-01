@@ -32,7 +32,7 @@ class PostContactRequest extends FormRequest
             'projeto.*' => 'string|in:Projetos,Mesa e/ou cadeiras,Poltronas de auditório,Outros itens de escritório',
             'projeto_outro' => [
                 'nullable',
-                Rule::requiredIf(fn () => in_array('Outros itens de escritório', (array) $this->input('projeto', []), true)),
+                Rule::requiredIf(fn() => in_array('Outros itens de escritório', (array) $this->input('projeto', []), true)),
                 'string',
                 'max:255',
             ],
@@ -55,6 +55,7 @@ class PostContactRequest extends FormRequest
             'campanha' => 'nullable|string',
             'grupo' => 'nullable|string',
             'anuncio' => 'nullable|string',
+            'termo' => 'nullable|string|max:255',
         ];
     }
 
@@ -89,8 +90,9 @@ class PostContactRequest extends FormRequest
             'email' => $this->filled('email') ? $this->input('email') : null,
             'origem' => $this->input('origem', $this->input('utm_source')),
             'campanha' => $this->input('campanha', $this->input('utm_campaign')),
-            'grupo' => $this->input('grupo', $this->input('utm_term')),
+            'grupo' => $this->input('grupo', $this->input('utm_group')),
             'anuncio' => $this->input('anuncio', $this->input('utm_content')),
+            'termo' => $this->input('termo', $this->input('utm_term')),
         ]);
     }
 }
